@@ -1,0 +1,15 @@
+{
+  "event_name": "pull_request",
+  "repository": "CaylentDev/aws-agent-eval-factory",
+  "pull_request": {
+    "number": 42,
+    "head_sha": "abc123def456"
+  },
+  "upgrade": {
+    "agent_id": "enterprise-policy-advisor",
+    "baseline_model_id": "us.anthropic.claude-sonnet-4-6",
+    "candidate_model_id": "global.anthropic.claude-opus-5-6",
+    "change_type": "model_upgrade",
+    "candidate_profile": "good"
+  }
+}

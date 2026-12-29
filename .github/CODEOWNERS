@@ -1,0 +1,12 @@
+# PROTECTED: ownership of protected paths
+.factory-lock.yaml       @platform-team @security-policy-owners
+.copier-answers.yml      @platform-team @security-policy-owners
+REVIEW.md                @security-policy-owners
+bands.yaml               @platform-team @security-policy-owners
+.claude/                 @platform-team @security-policy-owners
+.github/                 @platform-team @security-policy-owners
+platform/                @platform-team @security-policy-owners
+infra/                   @platform-infra-owners @security-policy-owners
+devcontainer.json        @platform-team @security-policy-owners
+pipelines/               @agent-eval-engineers
+orchestration/           @agent-eval-engineers

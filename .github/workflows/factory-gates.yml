@@ -1,0 +1,6 @@
+# PROTECTED: thin caller pinned by commit SHA to policy-owned enforcement workflow
+name: Factory Gates (G0-G4)
+on: [pull_request]
+jobs:
+  gates:
+    uses: breakthru/meta-factory-policy/.github/workflows/enforce-gates.yml@0123456789abcdef0123456789abcdef01234567

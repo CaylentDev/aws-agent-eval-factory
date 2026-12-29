@@ -1,0 +1,22 @@
+# PROTECTED: Maintain-loop metrics, tiers, and seasonality/business-day rules
+factory:
+  name: aws-agent-eval-upgrade
+  blueprint_version: "1.5.0"
+  profile: rag-agent
+holidays:
+  - "2027-01-01"
+  - "2027-01-18"
+metrics:
+  rag_faithfulness_score:
+    tolerance_pct: 10
+    day_of_week_baselines:
+      mon: 0.90
+      tue: 0.90
+      wed: 0.90
+      thu: 0.90
+      fri: 0.90
+      sat: 0.85
+      sun: 0.85
+      holiday: 0.85
+    diagnosis_tier:
+      consecutive_business_days: 2

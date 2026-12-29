@@ -1,0 +1,6 @@
+{
+  "source": "blueprint-synthetic-generator",
+  "profile": "rag-agent",
+  "docs": 4,
+  "queries": 3
+}

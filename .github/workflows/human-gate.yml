@@ -1,0 +1,6 @@
+# PROTECTED: human merge-to-main and production release gate
+name: Human Merge & Production Gate
+on: [workflow_dispatch]
+jobs:
+  release:
+    uses: breakthru/meta-factory-policy/.github/workflows/human-release.yml@0123456789abcdef0123456789abcdef01234567

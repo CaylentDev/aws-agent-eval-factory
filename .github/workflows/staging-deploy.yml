@@ -1,0 +1,6 @@
+# PROTECTED: autonomous staging deploy from verified PR branch by commit SHA
+name: Autonomous Staging Deploy + G5
+on: [workflow_run]
+jobs:
+  deploy:
+    uses: breakthru/meta-factory-policy/.github/workflows/staging-deploy.yml@0123456789abcdef0123456789abcdef01234567

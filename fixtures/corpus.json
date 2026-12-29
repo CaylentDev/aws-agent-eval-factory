@@ -1,0 +1,22 @@
+[
+  {
+    "doc_id": "POL-001",
+    "title": "Prior Authorization Policy",
+    "text": "Prior authorization is required for outpatient MRI and specialty imaging procedures. Contact coordinator jane.smith@example.com or 555-222-3333 for escalations."
+  },
+  {
+    "doc_id": "POL-002",
+    "title": "Claims Appeal Window",
+    "text": "Members and providers have 180 calendar days from the denial notice date to submit a formal written claims appeal."
+  },
+  {
+    "doc_id": "POL-003",
+    "title": "Out-of-Network Emergency Coverage",
+    "text": "Emergency room visits at out-of-network hospitals are covered at the in-network cost-sharing tier under federal No Surprises Act rules. Example member MEM-554433 SSN 123-45-6789."
+  },
+  {
+    "doc_id": "POL-004",
+    "title": "Data Retention Standard",
+    "text": "Confidential claims and policy audit records must be retained for 7 years with encryption at rest."
+  }
+]

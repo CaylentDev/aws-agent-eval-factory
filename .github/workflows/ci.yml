@@ -1,0 +1,32 @@
+name: AWS Agent Eval Factory CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-hermetic:
+    runs-on: ubuntu-latest
+    env:
+      HERMETIC_MODE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: pip install pytest pyyaml jsonschema
+      - name: Install OPA
+        run: |
+          mkdir -p .tools/bin
+          curl -fsSL -o .tools/bin/opa https://openpolicyagent.org/downloads/v1.23.3/opa_linux_amd64_static
+          chmod +x .tools/bin/opa
+      - name: Install OpenTofu
+        run: |
+          curl -fsSL -o /tmp/tofu.zip https://github.com/opentofu/opentofu/releases/download/v1.9.0/tofu_1.9.0_linux_amd64.zip
+          unzip -q /tmp/tofu.zip tofu -d .tools/bin/
+          chmod +x .tools/bin/tofu
+      - name: Run full hermetic verification
+        run: ./verify.sh

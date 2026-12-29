@@ -1,0 +1,30 @@
+schema: metafactory/data-contract/v1
+name: eval_comparison_report
+version: "1.0.0"
+classification: confidential
+format: json
+partition_by: [candidate_id]
+owner: agent-eval-engineers
+required_fields:
+  - report_id
+  - candidate_id
+  - candidate_digest
+  - agent_id
+  - suite_version
+  - suite_sha256
+  - tier
+  - baseline_model_id
+  - candidate_model_id
+  - prompt_hash
+  - tool_versions
+  - baseline_metrics
+  - candidate_metrics
+  - deltas
+  - eval_cost_usd
+  - budget_cap_usd
+  - status
+  - opa_verdict
+  - dlp_scrubbed
+pii_policy:
+  zero_data_retention: true
+  pii_matches_allowed: 0

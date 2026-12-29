@@ -1,0 +1,10 @@
+{
+  "tracking_format": "mlflow-compatible-local-v1",
+  "model_name": "policy-assistant-rag",
+  "model_version": "1.0.0",
+  "gateway_provider": "anthropic-via-zdr-dlp-gateway",
+  "execution_mode": "deterministic-local-standin",
+  "prompt_template_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cost_budget_usd_per_1k_queries": 5,
+  "latency_budget_p95_ms": 2000
+}

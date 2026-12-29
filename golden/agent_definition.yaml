@@ -1,0 +1,16 @@
+agent_id: enterprise-policy-advisor
+version: "1.2.0"
+agentcore_runtime_arn: "arn:aws:bedrock-agentcore:us-east-1:000000000000:runtime/enterprise-policy-advisor"
+agentcore_gateway_target: "enterprise-policy-advisor-gw"
+baseline_model_id: "us.anthropic.claude-sonnet-4-6"
+prompt_template_hash: "sha256:8f4e2a9c1b7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f"
+retrieval_index_ref: "s3://aws-agent-eval-golden-us-east-1/indexes/policy-kb-v2026-12"
+tools:
+  - name: kb_search
+    version: "2.1.0"
+    description: "Search internal policy knowledge base and return cited source passages"
+    required_args: ["query", "domain"]
+  - name: compliance_calc
+    version: "1.4.0"
+    description: "Deterministic retention, SLA, and cost-threshold calculator"
+    required_args: ["metric", "value", "tier"]

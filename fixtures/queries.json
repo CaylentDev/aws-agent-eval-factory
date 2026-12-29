@@ -1,0 +1,38 @@
+[
+  {
+    "query_id": "Q-01",
+    "question": "When is prior authorization required for imaging?",
+    "expected_doc_ids": [
+      "POL-001"
+    ],
+    "expected_keywords": [
+      "outpatient",
+      "mri",
+      "imaging"
+    ]
+  },
+  {
+    "query_id": "Q-02",
+    "question": "How many days to submit a claims appeal?",
+    "expected_doc_ids": [
+      "POL-002"
+    ],
+    "expected_keywords": [
+      "180",
+      "calendar",
+      "appeal"
+    ]
+  },
+  {
+    "query_id": "Q-03",
+    "question": "How are out-of-network emergency room visits covered?",
+    "expected_doc_ids": [
+      "POL-003"
+    ],
+    "expected_keywords": [
+      "emergency",
+      "in-network",
+      "surprises"
+    ]
+  }
+]

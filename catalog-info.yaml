@@ -1,0 +1,22 @@
+# Optional Backstage IDP Component Descriptor (Section 7 / FR-9)
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: factory-aws-agent-eval-upgrade
+  description: "Meta-Factory child factory (rag-agent) owned by ai-platform-team"
+  annotations:
+    metafactory.io/blueprint-name: data-ai-factory
+    metafactory.io/blueprint-version: "1.5.0"
+    metafactory.io/domain-profile: rag-agent
+    metafactory.io/data-classification: confidential
+    metafactory.io/risk-tier: elevated
+    metafactory.io/cost-center: CC-4100
+  tags:
+    - metafactory
+    - rag-agent
+    - confidential
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/ai-platform-team
+  system: system:default/metafactory-fleet

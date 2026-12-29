@@ -1,0 +1,10 @@
+schema: metafactory/orchestration-assets/v1
+schedule: "0 4 * * *"
+freshness_slo: "interactive < 2000ms p95"
+assets:
+  - name: policy_doc_index
+    module: pipelines/rag/run.py
+    deps: []
+  - name: policy_answers
+    module: pipelines/rag/run.py
+    deps: [policy_doc_index]

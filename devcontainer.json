@@ -1,0 +1,6 @@
+{
+  "name": "factory-claims-analytics-devcontainer",
+  "image": "python:3.12-slim@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "features": {},
+  "remoteUser": "vscode"
+}

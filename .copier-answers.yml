@@ -1,0 +1,16 @@
+# PROTECTED: Copier answers file (managed by L2 copier copy / copier update)
+_src_path: /workspace/meta-factory/phase0-golden-factory/l2/blueprint-phase3
+blueprint_digest: sha256:41ccfd49bdfb2ba791a726b5740e81c44bf19d892ccb0bfc5deff64933892233
+blueprint_name: data-ai-factory
+blueprint_version: 1.5.0
+code_owners: agent-eval-engineers
+cost_center: CC-4100
+data_classification: confidential
+domain_profile: rag-agent
+factory_name: aws-agent-eval-upgrade
+owner: ai-platform-team
+policy_owner: ai-safety-officer
+release_manager: agent-release-manager
+risk_tier: elevated
+spec_owner: agent-platform-product-owner
+staging_data: synthetic

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "command": "python3 ../policy-sim/hooks/lock_guard.py"
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(.env*)",
+      "Write(contracts/**)",
+      "Write(evals/**)"
+    ]
+  }
+}

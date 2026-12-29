@@ -1,0 +1,10 @@
+.venv/
+.tools/
+.pytest_cache/
+__pycache__/
+*.pyc
+.terraform/
+*.tfstate
+*.tfstate.backup
+reports/
+.DS_Store

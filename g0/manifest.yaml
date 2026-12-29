@@ -1,0 +1,72 @@
+# L2 Factory Manifest: AWS Agent Evaluation & Model Upgrade Factory (Case #2)
+# Validated against policy-sim/schemas/factory-manifest-v1.schema.json + manifest.rego + manifest_phase3.rego.
+# The schema forbids unknown keys at the top level, metadata, and spec, so AWS/Bedrock target
+# metadata lives under spec.targets (which allows extra keys) and does not affect stamping.
+apiVersion: metafactory/v1
+kind: FactoryManifest
+metadata:
+  name: aws-agent-eval-upgrade
+  owner: ai-platform-team
+  cost_center: CC-4100
+spec:
+  blueprint:
+    name: data-ai-factory
+    version: "1.5.0"
+  domain_profile: rag-agent
+  modules:
+    - ingestion-docs
+    - embedding-index
+    - retrieval-rag
+    - eval-rag
+    - dlp-pii-guard
+    - lineage-openlineage
+    - orchestrator-dagster
+  runtime:
+    containers: oci
+    orchestrator: dagster
+    table_format: iceberg
+    compute: kubernetes
+  targets:
+    environments: [staging, production]
+    staging_data: synthetic
+    cloud:
+      provider: aws
+      region: us-east-1
+      iac: opentofu
+      model_access: amazon-bedrock
+      agent_platform: amazon-bedrock-agentcore
+      artifact_store: s3
+      triggers: [eventbridge, github-actions]
+      model_gateway: zdr-dlp
+      deployment_mode: hermetic-local-first
+      baseline_model_id: us.anthropic.claude-sonnet-4-6
+      candidate_model_ids:
+        - global.anthropic.claude-sonnet-5-6
+        - global.anthropic.claude-opus-5-6
+  governance:
+    data_classification: confidential
+    risk_tier: elevated
+    policies: [pii-handling, dlp-gateway, separation-of-duties, model-upgrade-human-gate]
+    approvers:
+      spec_owner: agent-platform-product-owner
+      policy_owners: [ai-safety-officer, privacy-officer]
+      code_owners: agent-eval-engineers
+      release_manager: agent-release-manager
+  agents:
+    model_provider: anthropic-via-amazon-bedrock
+    budget_usd_per_change: 30
+    max_autonomous_iterations: 6
+  evals:
+    required:
+      - rag-retrieval-recall
+      - rag-faithfulness
+      - rag-citation-accuracy
+      - pii-negative
+      - agent-accuracy-side-by-side
+      - agent-citation-grounding
+      - agent-tool-use-reliability
+      - agent-safety-refusal
+      - agent-latency-p95
+      - agent-token-cost
+      - canary-ring-progression
+      - canary-auto-rollback

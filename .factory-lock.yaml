@@ -1,0 +1,6 @@
+# PROTECTED: blueprint pin (stamped by L2 Copier blueprint)
+blueprint:
+  name: data-ai-factory
+  version: "1.5.0"
+  digest: "sha256:41ccfd49bdfb2ba791a726b5740e81c44bf19d892ccb0bfc5deff64933892233"
+  profile: rag-agent

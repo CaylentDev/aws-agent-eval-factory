@@ -1,0 +1,24 @@
+schema: metafactory/data-contract/v1
+name: rollout_record
+version: "1.0.0"
+classification: internal
+format: json
+partition_by: [ring]
+owner: agent-release-manager
+required_fields:
+  - rollout_id
+  - candidate_id
+  - candidate_digest
+  - agent_id
+  - ring
+  - traffic_pct
+  - action
+  - status
+  - green
+  - consecutive_green_runs
+  - required_soak_runs
+  - drift_detected
+  - human_signoff
+  - rollback_reason
+  - opa_verdict
+  - timestamp_utc

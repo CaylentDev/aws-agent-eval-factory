@@ -1,0 +1,13 @@
+schema: metafactory/data-contract/v1
+dataset: policy_answers
+format: jsonl
+partition_by: [run_date]
+freshness_slo: "interactive < 2000ms p95"
+primary_key: [query_id]
+fields:
+  - { name: query_id, type: VARCHAR, nullable: false }
+  - { name: question, type: VARCHAR, nullable: false }
+  - { name: retrieved_doc_ids, type: ARRAY, nullable: false }
+  - { name: answer, type: VARCHAR, nullable: false }
+  - { name: citations, type: ARRAY, nullable: false }
+  - { name: latency_ms, type: DOUBLE, nullable: false }
