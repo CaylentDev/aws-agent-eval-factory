@@ -5,10 +5,10 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 export PYTHONDONTWRITEBYTECODE=1
 export HERMETIC_MODE=1
 
-PYTHON="$ROOT/.venv/bin/python"
-PYTEST="$ROOT/.venv/bin/pytest"
-OPA="$ROOT/.tools/bin/opa"
-TOFU="$ROOT/.tools/bin/tofu"
+PYTHON="${PYTHON:-$( [ -x "$ROOT/.venv/bin/python" ] && echo "$ROOT/.venv/bin/python" || command -v python3 || command -v python )}"
+PYTEST="${PYTEST:-$( [ -x "$ROOT/.venv/bin/pytest" ] && echo "$ROOT/.venv/bin/pytest" || command -v pytest )}"
+OPA="${OPA:-$( [ -x "$ROOT/.tools/bin/opa" ] && echo "$ROOT/.tools/bin/opa" || command -v opa )}"
+TOFU="${TOFU:-$( [ -x "$ROOT/.tools/bin/tofu" ] && echo "$ROOT/.tools/bin/tofu" || command -v tofu )}"
 MF_REGO="/workspace/meta-factory/phase0-golden-factory/policy-sim/rego"
 
 echo "=== 1. Factory-local OPA strict check ==="
