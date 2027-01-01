@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -16,19 +17,37 @@ def factory_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
-def resolve_opa_bin(opa_bin: str | Path | None = None) -> Path:
+def _resolve_tool(name: str, explicit: str | Path | None, env_var: str) -> Path | None:
+    """Find a tool: explicit path, then $ENV_VAR, then .tools/bin, then PATH (incl. Homebrew)."""
     candidates: list[Path] = []
-    if opa_bin:
-        candidates.append(Path(opa_bin))
-    env_bin = os.environ.get("OPA_BIN")
+    if explicit:
+        candidates.append(Path(explicit))
+    env_bin = os.environ.get(env_var)
     if env_bin:
         candidates.append(Path(env_bin))
-    candidates.append(factory_root() / ".tools" / "bin" / "opa")
-    candidates.append(Path("/workspace/meta-factory/phase0-golden-factory/tools/bin/opa"))
+    candidates.append(factory_root() / ".tools" / "bin" / name)
+    on_path = shutil.which(name)
+    if on_path:
+        candidates.append(Path(on_path))
+    candidates.extend(Path(d) / name for d in ("/opt/homebrew/bin", "/usr/local/bin"))
     for cand in candidates:
         if cand.exists() and os.access(cand, os.X_OK):
             return cand
-    raise OpaError("FAIL-CLOSED: OPA binary not found; cannot evaluate policy gates")
+    return None
+
+
+def resolve_opa_bin(opa_bin: str | Path | None = None) -> Path:
+    found = _resolve_tool("opa", opa_bin, "OPA_BIN")
+    if found is None:
+        raise OpaError("FAIL-CLOSED: OPA binary not found; cannot evaluate policy gates")
+    return found
+
+
+def resolve_tofu_bin(tofu_bin: str | Path | None = None) -> Path:
+    found = _resolve_tool("tofu", tofu_bin, "TOFU_BIN")
+    if found is None:
+        raise OpaError("FAIL-CLOSED: OpenTofu binary not found; cannot validate IaC")
+    return found
 
 
 def opa_eval(

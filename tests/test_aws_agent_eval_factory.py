@@ -21,7 +21,7 @@ from evals.hermetic.eval_hermetic import evaluate_hermetic
 from evals.iac.eval_iac import evaluate_opentofu, scan_iam_wildcards
 from evals.rollout.eval_rollout import evaluate_rollout_record
 from gateway.dlp_gateway import UnixDlpGatewayServer, send_through_gateway
-from pipelines.agent_eval.opa_client import factory_root, resolve_opa_bin
+from pipelines.agent_eval.opa_client import factory_root, resolve_opa_bin, resolve_tofu_bin
 from pipelines.agent_eval.providers.base import HermeticGuardError
 from pipelines.agent_eval.providers.live_bedrock import LiveBedrockAgentCoreProvider
 from pipelines.agent_eval.providers.mock_bedrock import MockBedrockAgentCoreProvider
@@ -329,7 +329,7 @@ def test_n13_over_budget_run_yields_blocked_budget() -> None:
 
 # --- N-14: OpenTofu valid + IAM wildcard detection ---
 def test_n14_opentofu_valid_and_iam_wildcard_detection(tmp_path: Path) -> None:
-    tofu_bin = ROOT / ".tools" / "bin" / "tofu"
+    tofu_bin = resolve_tofu_bin()
     res = evaluate_opentofu(ROOT / "iac" / "opentofu", tofu_bin)
     assert res["passed"] is True, res
     assert res["iam_wildcard_findings"] == []
